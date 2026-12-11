@@ -42,6 +42,10 @@ code/run_all.sh INPUTS_DIR
 
 `code/v1_0_publication/` is a copy of Version 1.0.1 publication-consistency code. It is included because it stood in `code/` at the time of the run. It is **not** called by `run_all.sh`.
 
+## v1.0.1 note (Boise label)
+
+From v1.0.1, `estimate_joint.py` writes the corrected Boise label ("Boise PUMA region (six whole counties: Ada, Canyon, Gem, Owyhee, Payette, Washington)"). To compare `joint_estimates.csv` byte for byte with the Version 1.0 Zenodo deposit, add `--published-v1.0-label` to the `estimate_joint.py` command, or compare with `code/check_label_only.py`. No estimate differs. See `../RELEASE_NOTES-v1.0.1.md`.
+
 ## Version 1.0.1 data folder (required)
 
 `run_all.sh` and `awac_estimate.py` require a Version 1.0.1 data folder at `v1_0_1_data/` beside `code/` (or another path passed as `--v10-data`). The checker logic is unchanged. `awac_estimate.py` reads `study_areas.csv` from that folder for display labels and a PUMA cross-check, and it verifies every file against `SHA256SUMS-v1.0.1-data.txt`.

@@ -57,3 +57,14 @@ No Phase 2 path comments remain.
 - No secrets. No Census microdata. No run outputs. No internal spreadsheets. No Phase 2, Stage B, quarantine, or MANIFEST-ADDENDUM files.
 
 This file (`FILE_LIST.md`) is added and is included in the repository.
+
+## v1.0.1 (Boise county-coverage correction, December 2026)
+
+Changed or added in this revision (wording only; no estimate changes; see `../RELEASE_NOTES-v1.0.1.md`). Rows above give the v1.0 hashes and are kept as the record of that release.
+
+| Path | Bytes | SHA-256 | Change |
+|---|---:|---|---|
+| code/v1_0_analysis/estimate_joint.py | 12,274 | 4e2bff9e709bd7475de60e2f2a91df33127d0a827b612a7eecf3f3f6fb995d84 | Boise label corrected; --published-v1.0-label option |
+| code/run_all.sh | 3,368 | e6fd658d8eb3bc03508237e2208f52dc9c5f13bb29d7df06d8150051ad87b393 | step 1a compares joint_estimates.csv with check_label_only.py |
+| code/check_label_only.py | 1,296 | 3ce4082b40cdc33df3e88c3f4132d507f0e07736855d8f1ba5c8bedbc70031e8 | added |
+| inputs/CORRECTION-2026-12-boise-county-coverage.md | 2,046 | ecf25e790ae9e11e10fd7b885b0d7e1c4fae6630206c36a1c4357cc9dcf4b4e9 | added |

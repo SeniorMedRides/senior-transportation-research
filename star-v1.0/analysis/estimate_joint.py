@@ -31,6 +31,13 @@ AREAS = [  # (area_id, label if exact nesting, state FIPS, county FIPS set)
  ('las_vegas','Las Vegas (Clark County, NV)','32',{'32003'}),
 ]
 COUNTY_NAMES = {'16045':'Gem','16075':'Payette','16087':'Washington','16073':'Owyhee'}
+COUNTY_NAMES_ALL = {'16001':'Ada','16027':'Canyon', **COUNTY_NAMES}
+# v1.0.1 (Boise county-coverage erratum, December 2026): the Version 1.0 label below said the Boise PUMAs "also cover
+# parts of" Gem, Owyhee, Payette and Washington counties. Every 2020 tract of those four counties lies inside the six
+# Boise PUMAs, so they are covered in full. The label is now derived from tract-level nesting in tract_puma.txt.
+# Labels only: PUMA membership, inputs and every estimate are unchanged. --published-v1.0-label reproduces the
+# Version 1.0 bytes exactly (for comparison with the Zenodo deposits).
+BOISE_LABEL_V1_0 = 'Boise PUMA region (Ada, Canyon PUMAs; also covers parts of Gem, Owyhee, Payette, Washington counties)'
 KEYS = ['older_hh','older_amb','older_amb_noveh','older_noveh']
 NREP = 80
 SMALL_N = 50          # analyst flag: unweighted n below this is "small n"
@@ -46,6 +53,27 @@ def load_tract_puma(path):
         for x in csv.DictReader(f):
             tp[(x['STATEFP'],x['PUMA5CE'])].add(x['STATEFP']+x['COUNTYFP'])
     return tp
+
+def county_tract_coverage(path, st, pumas, counties):
+    """v1.0.1: for each county, (tracts inside the given PUMAs, all tracts) from the 2020 tract-to-PUMA file."""
+    inside = collections.Counter(); total = collections.Counter(); pumas = set(pumas)
+    with open(path, encoding='utf-8-sig') as f:
+        for x in csv.DictReader(f):
+            c = x['STATEFP']+x['COUNTYFP']
+            if x['STATEFP']==st and c in counties:
+                total[c]+=1
+                if x['PUMA5CE'] in pumas: inside[c]+=1
+    return {c:(inside[c], total[c]) for c in sorted(counties)}
+
+def boise_label(inputs, st, pumas, study, extra):
+    """v1.0.1: 'six whole counties' only if every tract of every listed county lies in the PUMAs; else name the partial ones."""
+    cov = county_tract_coverage(inputs/'tract_puma.txt', st, pumas, set(study)|set(extra))
+    whole = [c for c in sorted(cov) if cov[c][0]==cov[c][1]>0]; part = [c for c in sorted(cov) if c not in whole]
+    names = lambda cs: ', '.join(sorted(COUNTY_NAMES_ALL.get(c,c) for c in cs))
+    if not part:
+        words = {1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight'}.get(len(whole), str(len(whole)))
+        return 'Boise PUMA region (' + words + ' whole counties: ' + names(whole) + ')'
+    return 'Boise PUMA region (whole counties: ' + (names(whole) or 'none') + '; parts of: ' + names(part) + ')'
 
 def area_geography(tp, st, counties):
     pumas = sorted(p for (s,p),cs in tp.items() if s==st and cs & counties)
@@ -118,6 +146,7 @@ def summarize(est, n):
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('--inputs', default='inputs'); ap.add_argument('--out', default='outputs')
     ap.add_argument('--states', default=None, help='comma list of state FIPS to run (testing)')
+    ap.add_argument('--published-v1.0-label', dest='v10_label', action='store_true', help='v1.0.1: write the Version 1.0 Boise label (byte-for-byte comparison with the Zenodo deposits)')
     a = ap.parse_args(argv); base = pathlib.Path(__file__).resolve().parent
     inputs = (base/a.inputs) if not pathlib.Path(a.inputs).is_absolute() else pathlib.Path(a.inputs)
     outdir = (base/a.out) if not pathlib.Path(a.out).is_absolute() else pathlib.Path(a.out); outdir.mkdir(parents=True, exist_ok=True)
@@ -125,7 +154,7 @@ def main(argv=None):
     geo = {}
     for aid,label,st,cs in AREAS:
         pumas, exact, extra, missing = area_geography(tp, st, cs)
-        lab = label if exact else ('Boise PUMA region (Ada, Canyon PUMAs; also covers parts of ' + ', '.join(COUNTY_NAMES.get(c,c) for c in extra) + ' counties)' if aid=='boise' else label+' PUMA-extended region; extra counties: '+', '.join(extra))
+        lab = label if exact else ((BOISE_LABEL_V1_0 if a.v10_label else boise_label(inputs, st, pumas, cs, extra)) if aid=='boise' else label+' PUMA-extended region; extra counties: '+', '.join(extra))
         geo[aid]=dict(area_id=aid,area=lab,state_fips=st,study_counties=sorted(cs),pumas=pumas,pumas_exactly_nest_in_counties=exact,extra_counties_in_pumas=extra,study_counties_missing=missing)
     want = set(a.states.split(',')) if a.states else set(STATES)
     results = {}; totals = {k:[0.0]*(NREP+1) for k in KEYS}; tot_n = collections.Counter()

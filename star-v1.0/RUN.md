@@ -21,6 +21,10 @@ This is the Stage A command from `README-REPRODUCIBILITY.md` in the Version 1.0.
 
 The scripts write new files under `analysis/outputs/` and `analysis/sensitivity/outputs/`. They do not need `study_areas.csv` or `standard_population.csv`: area definitions are in `estimate_joint.py`, and the age standards S1 and S2 are computed from the PUMS weights.
 
+## v1.0.1 note (Boise label)
+
+From v1.0.1, `estimate_joint.py` writes the corrected Boise label ("Boise PUMA region (six whole counties: Ada, Canyon, Gem, Owyhee, Payette, Washington)"). To compare `joint_estimates.csv` byte for byte with the Version 1.0 Zenodo deposit, add `--published-v1.0-label` to the `estimate_joint.py` command, or compare with `../awac-v1.0/code/check_label_only.py`. No estimate differs. See `../RELEASE_NOTES-v1.0.1.md`.
+
 ## Excluded-but-required or useful inputs (not in this package)
 
 Code-only package: Census files are downloaded by the command above, not shipped. The following reference files were on the Zenodo deposit and in the production packages but are **data**, so they are excluded here. They are **not required** to run Stage A.

@@ -60,3 +60,11 @@ No Phase 2 path comments remain, and no hardcoded `/workspace/...` test paths re
 - No secrets. No Census microdata. No run outputs. No internal spreadsheets.
 
 This file (`FILE_LIST.md`) is added and is included in the repository.
+
+## v1.0.1 (Boise county-coverage correction, December 2026)
+
+Changed in this revision (wording only; no estimate changes; see `../RELEASE_NOTES-v1.0.1.md`). Rows above give the v1.0 hashes and are kept as the record of that release.
+
+| Path | Bytes | SHA-256 | Change |
+|---|---:|---|---|
+| analysis/estimate_joint.py | 12,274 | 4e2bff9e709bd7475de60e2f2a91df33127d0a827b612a7eecf3f3f6fb995d84 | Boise label corrected; --published-v1.0-label option |

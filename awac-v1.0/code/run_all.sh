@@ -10,12 +10,15 @@ cd "$CODE"
 # 0. input and bundled-data checksums
 ( cd "$INPUTS" && sed 's#  inputs/#  #' "$CODE/v1_0_analysis/SHA256SUMS-inputs.txt" | sha256sum -c - ) > "$LOGS/00-input-checksums.log" 2>&1
 ( cd "$V10" && sha256sum -c SHA256SUMS-v1.0.1-data.txt ) >> "$LOGS/00-input-checksums.log" 2>&1
-# 1a. Version 1.0 reproduction: rerun the unchanged Version 1.0 code in a scratch copy and compare its seven estimate CSVs byte for byte
+# 1a. Version 1.0 reproduction: rerun the Version 1.0 code in a scratch copy and compare its seven estimate CSVs byte for byte.
+#     v1.0.1 (Boise county-coverage erratum): the only code change is the Boise area label in estimate_joint.py, so
+#     joint_estimates.csv is compared with check_label_only.py (identical except that one label cell); the other six by cmp.
 R10="$RUN/repro_v1_0"; rm -rf "$R10"; mkdir -p "$R10"; cp -r "$CODE/v1_0_analysis/." "$R10/"; mkdir -p "$R10/sensitivity/outputs"; ln -s "$INPUTS" "$R10/inputs"
 ( cd "$R10" && date '+started %F %T %Z' && python3 estimate_joint.py --out outputs && python3 with_without_contrast.py --out outputs --overwrite-bundled \
   && python3 supplementary_difference.py --out outputs --overwrite-bundled && (cd sensitivity && python3 age_sensitivity.py && python3 with_without_std.py) && date '+ended %F %T %Z' ) > "$LOGS/01a-v1.0-code-rerun.log" 2>&1
 { echo "Check 1a: Version 1.0 code rerun vs bundled Version 1.0.1 data (cmp)"; date '+%F %T %Z'
-  for f in joint_estimates.csv with_without_contrast.csv; do cmp "$R10/outputs/$f" "$V10/$f" && echo "IDENTICAL $f"; done
+  python3 "$CODE/check_label_only.py" "$R10/outputs/joint_estimates.csv" "$V10/joint_estimates.csv"
+  for f in with_without_contrast.csv; do cmp "$R10/outputs/$f" "$V10/$f" && echo "IDENTICAL $f"; done
   for f in age_specific.csv age_standardized.csv comparisons.csv with_without_std.csv with_without_by_age.csv; do cmp "$R10/sensitivity/outputs/$f" "$V10/$f" && echo "IDENTICAL $f"; done; } > "$LOGS/01b-v1.0-byte-identity.log"
 [ "$(grep -c IDENTICAL "$LOGS/01b-v1.0-byte-identity.log")" = 7 ] || { echo "STOP: Version 1.0 reproduction failed"; exit 2; }
 rm "$R10/inputs"

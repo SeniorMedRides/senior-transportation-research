@@ -62,8 +62,13 @@ A successful run reproduces each study's published estimates. Compare the output
 | --- | --- |
 | `star-v1.0-deposit-exact`, `awac-v1.0-deposit-exact` | The scripts exactly as they stood when each study was published |
 | `senior-transportation-access-v1.0`, `aging-without-a-car-v1.0` | The public release: the two comments naming internal file paths removed, test paths made relative, and the two required AWAC input files added |
+| `senior-transportation-access-v1.0.1`, `aging-without-a-car-v1.0.1` | Correction of the Boise county-coverage label (six whole counties, not "parts of" four); no estimate changes. See [`RELEASE_NOTES-v1.0.1.md`](RELEASE_NOTES-v1.0.1.md) |
 
 To see every change from the original scripts, compare the tags, for example: `git diff awac-v1.0-deposit-exact aging-without-a-car-v1.0`.
+
+## Corrections
+
+**Boise county coverage (v1.0.1, December 2026).** Version 1.0 materials described the Boise PUMA region as the PUMAs covering Ada and Canyon counties that "also include parts of" Gem, Owyhee, Payette and Washington counties. The region is the six 2020 PUMAs 00400, 00500, 00600, 00701, 00702 and 00800, which together cover **six whole counties in Idaho: Ada, Canyon, Gem, Owyhee, Payette and Washington**. No estimate changed. Correction notice: PB-ERR-2026-001 [link to be added at release]. Details: [`RELEASE_NOTES-v1.0.1.md`](RELEASE_NOTES-v1.0.1.md).
 
 ## Citing
 
