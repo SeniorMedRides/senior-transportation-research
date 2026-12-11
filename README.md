@@ -68,7 +68,7 @@ To see every change from the original scripts, compare the tags, for example: `g
 
 ## Corrections
 
-**Boise county coverage (v1.0.1, December 2026).** Version 1.0 materials described the Boise PUMA region as the PUMAs covering Ada and Canyon counties that "also include parts of" Gem, Owyhee, Payette and Washington counties. The region is the six 2020 PUMAs 00400, 00500, 00600, 00701, 00702 and 00800, which together cover **six whole counties in Idaho: Ada, Canyon, Gem, Owyhee, Payette and Washington**. No estimate changed. Correction notice: PB-ERR-2026-001 [link to be added at release]. Details: [`RELEASE_NOTES-v1.0.1.md`](RELEASE_NOTES-v1.0.1.md).
+**Boise county coverage (v1.0.1, December 2026).** Version 1.0 materials described the Boise PUMA region as the PUMAs covering Ada and Canyon counties that "also include parts of" Gem, Owyhee, Payette and Washington counties. The region is the six 2020 PUMAs 00400, 00500, 00600, 00701, 00702 and 00800, which together cover **six whole counties in Idaho: Ada, Canyon, Gem, Owyhee, Payette and Washington**. No estimate changed. Correction notice: [PB-ERR-2026-001](https://seniormedrides.com/research/corrections/boise-puma-region-county-coverage/). Details: [`RELEASE_NOTES-v1.0.1.md`](RELEASE_NOTES-v1.0.1.md).
 
 ## Citing
 
