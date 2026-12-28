@@ -1,0 +1,29 @@
+# When Driving Is No Longer an Option v1.0 — analysis environment
+# ADDED for this code package. Matches provenance/LIBRARY_PINNING.md.
+#
+# Frozen statistics module used by Version 1.0 (Point Beyond pbstats, not a
+# third-party package of a similar name):
+#   version:        0.1.0
+#   annotated tag:  f47124a70c533900a3e14a5db4d55996ed174c4a
+#   git commit:     873f0623a2b97095ddab54a3a45b50439fdf0522
+#   tree_sha256:    d43ca6310a77ba421fab5043f49c2c409558857f7b83641708e1d24249ed92ec
+#   reliability:    SMR_2026 (unrounded n and CV)
+#
+# Place that frozen module so that
+#   /workspace/point-beyond-research/statistics-module/src/pbstats
+# is importable. code/sdr_wrapper.py inserts that path and then verifies the
+# pin with pbstats.pin_info(). Per-file SHA-256 values are in
+# provenance/LIBRARY_PINNING.md.
+#
+# Runtime imports used by the published scripts (versions were not pinned in
+# LIBRARY_PINNING.md; install current compatible releases):
+#   numpy, pandas     code/run_when_driving_analysis.py
+#   requests          code/download_pums_2020_2024.py
+#   openpyxl          code/build_puma_cbsa_map.py
+#
+# numpy and pandas are also required transitively by the analysis pipeline.
+
+numpy
+pandas
+requests
+openpyxl
