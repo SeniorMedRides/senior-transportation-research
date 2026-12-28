@@ -1,0 +1,80 @@
+DATA DICTIONARY — Execution Package v1 (2026-12-27)
+Study: When Driving Is No Longer an Option: Solo-Living Older Adults (65+) With Functional Disabilities and Zero Household Vehicles in the United States, 2020-2024
+Source: U.S. Census Bureau, American Community Survey (ACS) 2020-2024 5-Year Public Use Microdata Sample (PUMS), 50 States + District of Columbia (Puerto Rico excluded).
+Statistics Module: Frozen pbstats v0.1.0 (SMR_2026 reliability profile, unrounded classification, 80-replicate SDR).
+
+================================================================================
+1. OUTPUT CSV TABLES
+================================================================================
+- tables/national_summary_2020_2024.csv (92 rows)
+    National (50 states + DC) estimates for age_group = "65+" plus age-band splits
+    ("65-74", "75-84", "85+"). 23 metrics x 4 age groups = 92 rows.
+
+- tables/state_estimates_50_plus_dc_2020_2024.csv (1,173 rows)
+    State-level estimates for all 50 states + District of Columbia, alphabetical
+    by geo_name, age_group = "65+". 23 metrics x 51 jurisdictions = 1,173 rows.
+
+- tables/metro_estimates_179_cbsa_2020_2024.csv (4,117 rows)
+    Secondary metropolitan estimates for the 179 qualifying Metropolitan Statistical
+    Areas under the locked 95%/95% whole-PUMA containment rule (July 2023 CBSA
+    delineation; 2020 PUMAs; sorted by 2020 CBSA population descending).
+    Estimates cover the assigned PUMAs (PUMA-based approximations of each CBSA; WD-2)
+    and inherit Census's 2010->2020 PUMA conversion for 2020-2021 records (WD-3).
+    23 metrics x 179 metros = 4,117 rows.
+
+================================================================================
+2. COMMON COLUMNS
+================================================================================
+geography_level           "National", "State", or "Metro_PUMA_Approximation"
+geo_id / state_fips / cbsa Geographic identifier ("US", 2-digit FIPS, or 5-digit CBSA)
+state_abbr                2-letter postal abbreviation (State table only)
+geo_name / cbsa_title     Official geographic name
+geography_label           Explicit PUMA-approximation label (Metro table only; WD-2)
+cbsa_pop2020              2020 Census population of the CBSA (Metro table only)
+cbsa_coverage_2020        Share of CBSA 2020 population covered by assigned PUMAs (>=0.95)
+assigned_pumas            Number of whole 2020 PUMAs assigned to the CBSA (each PUMA -> <=1 CBSA)
+connecticut_cbsa          "yes" or "no" (5 qualifying CT metropolitan CBSAs resolved under WD-1)
+puma_conversion_note      WD-3 disclosure of 2010->2020 PUMA conversion for 2020-2021 records
+age_group                 "65+" (all tables), plus "65-74", "75-84", "85+" (National table)
+metric_id                 Stable machine identifier for the estimand (see Section 3)
+metric_category           "context_denominator", "primary_intersection", or "secondary_intersection"
+metric_label              Human-readable description of the estimand
+estimate_type             "count" (weighted person count) or "share" (weighted proportion in [0,1])
+estimate                  Unrounded full-sample weighted estimate (blank if invalid replicate denom)
+se                        Unrounded 80-replicate SDR standard error (blank if invalid replicate denom)
+moe90                     Unrounded 90% margin of error (1.645 * se)
+ci95_low                  Unrounded 95% confidence interval lower bound (estimate - 1.96 * se)
+ci95_high                 Unrounded 95% confidence interval upper bound (estimate + 1.96 * se)
+cv                        Unrounded coefficient of variation (se / |estimate|; blank if undefined)
+n_num                     Unweighted sample person count in the numerator/cell
+n_den                     Unweighted sample person count in the denominator (shares only)
+tier                      SMR_2026 reliability tier on unrounded n and CV:
+                          "Reported" (n>=50 and CV<=0.30),
+                          "Indicative" (not Suppressed, and n<50 or CV>0.30),
+                          "Suppressed" (n<30, or CV undefined, or CV>0.50; for shares, strictest of
+                          numerator-count, denominator, and share-CV tiers per Section 5.1)
+edge_flag                 Section 5.1 (WD-4) flag: "", "invalid replicate denominator", or "zero-count"
+display_estimate          Presentation-rounded estimate (integers for counts; 1-decimal % for shares),
+                          with mandatory tier wording for Indicative and Suppressed cells
+display_moe90             Presentation-rounded 90% MOE ("±X" for counts; "±X.X pp" for shares; "—" if suppressed)
+complementary_suppressed  "yes" if withheld under the AWAC Phase 2 complementary suppression guard, else "no"
+
+================================================================================
+3. METRIC IDENTIFIERS (23 PER GEOGRAPHY)
+================================================================================
+Context denominators (all TYPEHUGQ=1, AGEP>=65):
+  pop_65plus_cd_count       Community-dwelling adults 65+ (housing units only; excludes group quarters)
+  solo_65plus_count         Community-dwelling adults 65+ living alone (NP=1 and RELSHIPP=20)
+  solo_noveh_65plus_count   Community-dwelling adults 65+ living alone with no household vehicle (VEH=0)
+
+Primary intersection group (solo_noveh_65plus & DPHY=1 — serious walking/climbing difficulty):
+  primary_dphy_count
+  primary_dphy_share_of_pop_65plus_cd
+  primary_dphy_share_of_solo_65plus
+  primary_dphy_share_of_solo_noveh_65plus   (AWAC v1.0 Table 7 national/state/metro benchmark)
+
+Secondary intersection groups (each reported with count + same 3 shares):
+  sec_dout_*                Independent living difficulty (DOUT=1)
+  sec_deye_*                Vision difficulty (DEYE=1)
+  sec_dis_*                 Any disability recode (DIS=1)
+  sec_dphy_or_dout_*        Ambulatory OR independent living difficulty (DPHY=1 or DOUT=1)
